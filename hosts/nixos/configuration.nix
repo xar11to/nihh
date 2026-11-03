@@ -35,6 +35,9 @@
     options = "grp:win_space_toggle";
   };
 
+  # Enable Flatpak
+  services.flatpak.enable = true;
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -71,6 +74,13 @@
     ];
   };
 
+  # Enable waydroid
+  virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
+
+  # Enable clipboard sync
+  environment.systemPackages = [ pkgs.wl-clipboard ];
+
   programs.firefox.enable = true;
 
   programs.nix-ld.enable = true;
@@ -79,6 +89,11 @@
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
+  };
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
   };
 
   programs.dconf.enable = true;

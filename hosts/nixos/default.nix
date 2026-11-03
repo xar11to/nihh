@@ -14,7 +14,7 @@ nixpkgs.lib.nixosSystem {
 
   modules = [
     ./configuration.nix
-
+ 
     home-manager.nixosModules.home-manager
     {
       home-manager = {

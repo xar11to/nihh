@@ -1,37 +1,18 @@
+# Acer Nitro laptop. Only machine-specific settings live here;
+# everything shared across machines is in ../shared.
+{ ... }:
 {
-  nixpkgs,
-  home-manager,
-  plasma-manager,
-  ...
-}@inputs:
-nixpkgs.lib.nixosSystem {
-  specialArgs = {
-    inherit inputs;
-  }
-  // {
-    hostname = "nixos";
-  };
-
-  modules = [
-    ./configuration.nix
- 
-    home-manager.nixosModules.home-manager
-    {
-      home-manager = {
-        useGlobalPkgs = true;
-        useUserPackages = true;
-
-        # Move pre-existing files (e.g. old fontconfig/kdeglobals) aside as
-        # *.backup instead of aborting activation on a collision.
-        backupFileExtension = "backup";
-
-        sharedModules = [
-          plasma-manager.homeModules.plasma-manager
-        ];
-
-        extraSpecialArgs = { inherit inputs; };
-        users.xar11to = import ../../home-manager/xar11to-home.nix;
-      };
-    }
+  imports = [
+    ./hardware-configuration.nix # generated, regenerate on a new machine
+    ./gpu.nix # NVIDIA PRIME offload + i915, bus IDs are per-machine
   ];
+
+  # Lexar 1 TB game drive: don't drop into emergency mode if it's missing
+  fileSystems."/mnt/games".options = [
+    "nofail"
+    "x-systemd.device-timeout=5s"
+  ];
+
+  # The NixOS release this machine was first installed with. Do not change.
+  system.stateVersion = "26.05";
 }

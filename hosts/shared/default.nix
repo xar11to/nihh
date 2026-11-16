@@ -1,25 +1,35 @@
-{ pkgs, lib, ... }:
+# Config shared by every machine. A new host only needs its own
+# hosts/<name>/ folder plus one mkHost line in flake.nix.
+{ ... }:
 {
   imports = [
     ./bootloader.nix
     ./network.nix
     ./warp.nix
+    ./desktop.nix
+    ./niri.nix
+    ./ai-clients.nix
+    ./audio.nix
+    ./fonts.nix
+    ./gaming.nix
+    ./virtualisation.nix
+    ./user.nix
+    ../../packages/system.nix
   ];
 
-  # Set your time zone.
+  # Time zone follows location automatically
   #time.timeZone = "Asia/Tashkent";
   services.automatic-timezoned.enable = true;
 
-  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
-  # Enable the X11 windowing system.
-  # You can disable this if you're only using the Wayland session.
-  services.xserver.enable = true;
-
-  # Allow unfree packages (needed for the NVIDIA driver, Steam, etc.)
+  # Allow unfree packages (NVIDIA driver, Steam, corefonts, Opera GX, ...)
   nixpkgs.config.allowUnfree = true;
 
-  # Enable flakes and nix-command experimental features
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  zramSwap.enable = true; # no swap partition, so zram instead
 }

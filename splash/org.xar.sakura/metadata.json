@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "xar11to"
+            }
+        ],
+        "Category": "",
+        "Description": "Anime dusk with a banded moon, torii and falling petals; paper lanterns light up as the session loads.",
+        "Id": "org.xar.sakura",
+        "License": "GPL-2.0-or-later",
+        "Name": "Sakura",
+        "Version": "1.0",
+        "Website": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}

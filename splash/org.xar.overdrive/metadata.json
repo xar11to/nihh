@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "xar11to"
+            }
+        ],
+        "Category": "",
+        "Description": "Game-HUD boot: spinning reticle, typed boot log, segmented gauge, RGB glitch and a CRT power-off exit.",
+        "Id": "org.xar.overdrive",
+        "License": "GPL-2.0-or-later",
+        "Name": "Overdrive",
+        "Version": "1.0",
+        "Website": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}

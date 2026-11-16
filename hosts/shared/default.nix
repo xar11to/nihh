@@ -14,6 +14,7 @@
     ./gaming.nix
     ./virtualisation.nix
     ./user.nix
+    ./kvm.nix
     ../../packages/system.nix
   ];
 

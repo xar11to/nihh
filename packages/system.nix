@@ -36,6 +36,8 @@ in
 
     # ── Development ─────────────────────────────────
     unstable.jetbrains-toolbox # stable build 404s on the JetBrains CDN
+    android-studio
+    android-tools
 
     # ── Gaming (Steam: hosts/shared/gaming.nix) ─────
     lutris

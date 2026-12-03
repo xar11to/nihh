@@ -53,5 +53,8 @@ in
     mesa-demos
     vulkan-tools
     vulkan-validation-layers
+
+    # ── Themes ──────────────────────────────────────
+    (callPackage ./vinyl-theme.nix { }) # Vinyl: app style, colors, icons, cursors, decorations...
   ];
 }

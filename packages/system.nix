@@ -21,7 +21,7 @@ in
 
     # ── Communication ───────────────────────────────
     ayugram-desktop # Telegram
-    vesktop # Discord
+    unstable.vesktop # Discord
 
     # ── Media & downloads ───────────────────────────
     mpv

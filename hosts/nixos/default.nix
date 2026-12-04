@@ -6,6 +6,7 @@
     ./hardware-configuration.nix # generated, regenerate on a new machine
     ./gpu.nix # NVIDIA PRIME offload + i915, bus IDs are per-machine
     ./battery.nix # battery limit on 80%
+    ./bluetooth.nix
   ];
 
   # Lexar 1 TB game drive: don't drop into emergency mode if it's missing
